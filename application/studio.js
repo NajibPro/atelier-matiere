@@ -52,6 +52,11 @@ function finish(raw){
 }
 $('apply').onclick=()=>{try{if(!mask.some(Boolean))throw Error('Sélectionnez une surface.');finish(synthesize());message('Variante locale prête. Déplacez le curseur.');}catch(e){message(e.message);}};
 $('split').oninput=show;
+const presets={lecture:{color:'#7b4b32',texture:'Velours',seed:12,label:'Salle de lecture'}};
+function applyPreset(p){$('color').value=p.color;$('texture').value=p.texture;$('seed').value=p.seed;
+ if(original&&mask.some(Boolean)){try{finish(synthesize());message('Préréglage « '+p.label+' » appliqué.');}catch(e){message(e.message);}}
+ else message('Préréglage « '+p.label+' » chargé. Sélectionnez une surface puis touchez à nouveau le bouton.');}
+$('preset-lecture').onclick=()=>applyPreset(presets.lecture);
 $('demo').onclick=()=>openScene(sceneURL,true);
 $('photo').onchange=async e=>{const file=e.target.files[0];if(!file)return;const u=URL.createObjectURL(file);try{await openScene(u,false);}catch(e){message(e.message);}finally{URL.revokeObjectURL(u);}};
 function gallery(){const box=$('gallery');box.replaceChildren();let entries=[];try{entries=JSON.parse(localStorage.getItem('atelier-variantes')||'[]');}catch{}for(const item of entries){const a=document.createElement('a');a.href=item;a.download='variante.jpg';const im=new Image();im.src=item;im.alt='Télécharger cette variante';a.append(im);box.append(a);}}
