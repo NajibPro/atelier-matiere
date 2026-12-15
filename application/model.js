@@ -7,11 +7,11 @@ function selectRegion(pixels, w, h, start, threshold) {
   const s = start * 4;
   const r0 = pixels[s], g0 = pixels[s + 1], b0 = pixels[s + 2];
 
+  const t2 = threshold * threshold;
   const similar = (p) => {
     const i = p * 4;
-    return Math.abs(pixels[i] - r0) +
-           Math.abs(pixels[i + 1] - g0) +
-           Math.abs(pixels[i + 2] - b0) <= threshold;
+    const dr = pixels[i] - r0, dg = pixels[i + 1] - g0, db = pixels[i + 2] - b0;
+    return dr * dr + dg * dg + db * db <= t2;
   };
 
   const visit = (n) => {
